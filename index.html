@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RN Services - IMO Diamond Recharge</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f4fb;font-family:Arial,sans-serif;color:#20243a}
+header{background:linear-gradient(120deg,#4524a8,#7955e8);color:white;text-align:center;padding:25px 15px}
+.logo{font-size:35px;font-weight:bold}
+header p{margin:7px 0}
+.container{max-width:480px;margin:18px auto;padding:0 13px}
+.card{background:white;padding:19px;border-radius:15px;margin-bottom:15px;box-shadow:0 3px 14px #0000000c}
+h3{margin:0 0 15px;color:#4826a9}
+label{display:block;font-weight:bold;margin:12px 0 7px}
+input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;font-size:16px}
+button{width:100%;border:0;border-radius:10px;padding:14px;background:#5b35c7;color:white;font-size:16px;font-weight:bold;margin-top:14px}
+button:active{opacity:.8}
+.note{font-size:13px;color:#777;line-height:1.5}
+a{color:#5632bd}
+.support{background:#e9fff0;color:#087c37}
+footer{text-align:center;padding:20px;color:#777;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">💎 RN SERVICES</div>
+<p>IMO Diamond Recharge</p>
+<p>Fast & Easy Recharge Service</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>💎 Recharge Details</h3>
+
+<label>IMO Profile ID / Phone Number</label>
+<input id="imoid" placeholder="Enter IMO ID or phone number">
+
+<label>Diamond Package</label>
+<select id="package">
+<option value="">Select your package</option>
+<option>Diamond Package 1</option>
+<option>Diamond Package 2</option>
+<option>Diamond Package 3</option>
+<option>Diamond Package 4</option>
+<option>Other Package</option>
+</select>
+
+<label>Recharge Amount (₹)</label>
+<input id="amount" type="number" min="1" placeholder="Enter amount">
+
+<button onclick="pay()">Proceed to Recharge</button>
+<p class="note">Payment करने के बाद अपना IMO ID और payment details WhatsApp पर भेजें। Recharge की पुष्टि मैन्युअल रूप से की जाएगी।</p>
+</div>
+
+<div class="card">
+<h3>💳 Payment Details</h3>
+<p><b>UPI ID:</b> 7654154841@axl</p>
+<button onclick="copyUPI()">Copy UPI ID</button>
+</div>
+
+<div class="card">
+<h3>📞 Customer Support</h3>
+<p>Recharge सहायता के लिए WhatsApp करें।</p>
+<button class="support" onclick="support()">WhatsApp Support</button>
+<p><a href="https://s.imoim.net/aVahfz" target="_blank">Join our IMO Group</a></p>
+</div>
+
+<div class="card">
+<h3>📋 Recharge History</h3>
+<p class="note">इस डेमो वेबसाइट में ऑनलाइन recharge history सेव नहीं होती।</p>
+</div>
+
+</div>
+
+<footer>© RN Services | IMO Diamond Recharge</footer>
+
+<script>
+function pay(){
+let id=document.getElementById('imoid').value.trim();
+let pkg=document.getElementById('package').value;
+let amount=document.getElementById('amount').value;
+if(!id||!pkg||!amount||Number(amount)<=0){
+alert('Please enter IMO ID, package and valid amount');
+return;
+}
+let url='upi://pay?pa=7654154841@axl&pn=RN%20Services&am='+encodeURIComponent(amount)+'&cu=INR';
+window.location.href=url;
+}
+function copyUPI(){
+if(navigator.clipboard){
+navigator.clipboard.writeText('7654154841@axl').then(()=>alert('UPI ID copied'));
+}else{
+alert('UPI ID: 7654154841@axl');
+}
+}
+function support(){
+let id=document.getElementById('imoid').value;
+let msg='Hello RN Services, I need IMO recharge support. My IMO ID: '+id;
+window.open('https://wa.me/917654154841?text='+encodeURIComponent(msg),'_blank');
+}
+</script>
+</body>
+</html>
